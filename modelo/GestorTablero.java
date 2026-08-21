@@ -207,7 +207,7 @@ public class GestorTablero {
                         case 'P':
                             // Posicionamos al jugador en su punto de spawn inicial
                             if (this.jugadorPrincipal != null) {
-                                this.jugadorPrincipal.setPosicion(coordenadaX,coordenadaY);
+                                this.jugadorPrincipal.sincronizarPosicionVisual(coordenadaX,coordenadaY);
                                 //this.jugador.setX(coordenadaX);
                                 //this.jugador.setY(coordenadaY);
                             }
