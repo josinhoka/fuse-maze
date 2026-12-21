@@ -18,12 +18,12 @@ Al estar desarrollado en Java puro, no requiere dependencias externas pesadas.
 
 1. Clona el repositorio:
     ```bash
-    git clone https://github.com/josinhoka/bomberman-java-clone.git
+    git clone https://github.com/josinhoka/fuse-maze.git
     ```
    
 2. Entra en la carpeta del proyecto:
     ```bash
-    cd bomberman-java-clone
+    cd fuse-maze
     ```
 
 3. Compila todos los paquetes desde el directorio raíz:
