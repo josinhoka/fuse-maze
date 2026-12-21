@@ -46,8 +46,13 @@ public class Bomba extends ElementoTablero {
         this.mapa.agregarElemento(new Fuego(this.x, this.y, this.mapa, false, false));
 
         Jugador prota = this.mapa.getJugador();
-        if (prota != null && prota.getX() == this.x && prota.getY() == this.y) {
-            prota.jugadorMuere();
+        if (prota != null) {
+            prota.restarBombaActiva();
+            if (prota.getX() == this.x && prota.getY() == this.y) {
+                if (!prota.isParpadeando()) {
+                    prota.jugadorMuere();
+                }
+            }
         }
 
         // 2. Lanzamos los 4 rayos expansivos en forma de cruz
@@ -67,7 +72,9 @@ public class Bomba extends ElementoTablero {
             
             // ¿El rayo ha tocado al jugador en esta casilla?
             if (prota != null && prota.getX() == actualX && prota.getY() == actualY) {
-                prota.jugadorMuere();
+                if (!prota.isParpadeando()) {
+                    prota.jugadorMuere();
+                }
                 // Ojo: no hacemos 'break' porque el fuego del Bomberman atraviesa a los jugadores
             }
 
@@ -102,6 +109,9 @@ public class Bomba extends ElementoTablero {
                 // No metemos un break por que el fuego traspasa a los enemigos. 
                 // Disparamos el grito del enemigo
                 utils.GestorAudio.reproducirSFX("recursos/sonidos/muerte_enemigo.wav");
+                if (prota != null) {
+                    prota.sumarPuntos(200);
+                }
             }
             // CASO C: La casilla está vacía (suelo limpio)
             else if (elemento == null) {

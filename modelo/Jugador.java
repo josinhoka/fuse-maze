@@ -4,7 +4,9 @@ import items.*; // Necesita importar items para poder usar los PowerUps al pisar
 
 public class Jugador extends ElementoTablero {
 
-    // private int maxBombas;
+    private int maxBombas = 1;
+    private int bombasActivas = 0;
+    private int puntuacion = 0;
     private int radioFuego;
     private boolean vivo;
     private int vidas;
@@ -40,7 +42,9 @@ public class Jugador extends ElementoTablero {
     public Jugador(int x, int y, GestorTablero mapa) {
         super(x, y, true); // El jugador es sólido para los enemigos
         this.mapa = mapa;
-        // this.maxBombas = 1;
+        this.maxBombas = 1;
+        this.bombasActivas = 0;
+        this.puntuacion = 0;
         this.radioFuego = 1;
         this.vivo = true;
         this.vidas = 3;
@@ -132,7 +136,9 @@ public class Jugador extends ElementoTablero {
         ElementoTablero obstaculo = mapa.obtenerElementoEn(nuevaX, nuevaY);
 
         if (obstaculo instanceof Enemigo) {
-            this.jugadorMuere();
+            if (!this.isParpadeando()) {
+                this.jugadorMuere();
+            }
             return;
         }
 
@@ -264,27 +270,53 @@ public class Jugador extends ElementoTablero {
         if (!vivo)
             return;
 
-        // 1. Calculamos dónde está el centro visual del personaje AHORA mismo
-        // Sumamos 20 píxeles para apuntar al centro de su dibujo (asumiendo celdas de
-        // 40x40)
+        // 1. ¿Tenemos bombas disponibles en el inventario?
+        if (this.bombasActivas >= this.maxBombas) {
+            return;
+        }
+
+        // 2. Calculamos la casilla (lo que hicimos en el paso anterior)
         int centroVisualX = this.pixelX + 20;
         int centroVisualY = this.pixelY + 20;
-
-        // 2. Traducimos ese centro de píxeles a la cuadrícula lógica de la matriz
         int casillaBombaX = centroVisualX / 40;
         int casillaBombaY = centroVisualY / 40;
 
-        // 3. Fabricamos la bomba en la casilla que realmente está pisando
-        Bomba nuevaBomba = new Bomba(casillaBombaX, casillaBombaY, this.radioFuego, this.mapa);
+        // 3. EL ESCUDO: ¿Está la casilla libre?
+        // (Ajusta el nombre del método obtenerElementoEn según lo tengas en
+        // GestorTablero)
+        ElementoTablero loQueHayEnElSuelo = this.mapa.obtenerElementoEn(casillaBombaX, casillaBombaY);
 
-        // 4. Le decimos al mapa que la guarde
+        // Si hay algo en el suelo (ya sea un muro, o una bomba que acabas de poner hace
+        // 1 milisegundo) abortamos
+        if (loQueHayEnElSuelo != null) {
+            return;
+        }
+
+        // 4. Si llegamos aquí, la casilla es 100% válida y vacía. ¡Plantamos!
+        Bomba nuevaBomba = new Bomba(casillaBombaX, casillaBombaY, this.radioFuego, this.mapa); // Asegúrate de que la
+                                                                                                // Bomba tenga forma de
+                                                                                                // avisar al jugador al
+                                                                                                // explotar
         this.mapa.agregarElemento(nuevaBomba);
+
+        // 5. Ahora sí, con total seguridad, descontamos del inventario
+        this.bombasActivas++;
     }
 
     public void resetearestadisticas() {
         this.radioFuego = 1;
         // this.velocidad = 1;
-        // this.maxBombas = 1;
+        this.maxBombas = 1;
+        this.bombasActivas = 0;
+    }
+
+    public void resetearEstadisticasTotales() {
+        this.vidas = 3;
+        this.puntuacion = 0;
+        this.maxBombas = 1;
+        this.bombasActivas = 0;
+        this.radioFuego = 1;
+        this.vivo = true;
     }
 
     public void jugadorMuere() {
@@ -318,6 +350,37 @@ public class Jugador extends ElementoTablero {
 
     public void setVidas(int vidas) {
         this.vidas = vidas;
+    }
+
+    public void sumarPuntos(int puntos) {
+        this.puntuacion += puntos;
+    }
+
+    public int getPuntuacion() {
+        return this.puntuacion;
+    }
+
+    public void restarBombaActiva() {
+        if (this.bombasActivas > 0) {
+            this.bombasActivas--;
+        }
+    }
+
+    public int getMaxBombas() {
+        return this.maxBombas;
+    }
+
+    public void incrementarMaxBombas() {
+        this.maxBombas++;
+    }
+
+    public void revivir(int xInicio, int yInicio) {
+        this.vivo = true;
+        this.sincronizarPosicionVisual(xInicio, yInicio);
+    }
+
+    public boolean isParpadeando() {
+        return this.parpadeando;
     }
 
 }

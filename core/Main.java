@@ -20,7 +20,7 @@ public class Main {
         VistaJuego vista = new VistaJuego(mapa, bomberman);
         
         // 3. Configuramos la ventana de escritorio (JFrame)
-        JFrame ventana = new JFrame("Mi Bomberman POO");
+        JFrame ventana = new JFrame("Fuse Maze");
         
         // Es vital que el programa de terminal muera al cerrar la cruz de la ventana
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 

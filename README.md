@@ -1,6 +1,6 @@
-# 💣 Bomberman Clone - Custom Java 2D Engine
+# 💣 Fuse Maze - Custom Java 2D Engine
 
-Un clon clásico de Bomberman desarrollado desde cero en **Java puro (AWT/Swing)**. Este proyecto nace como una demostración técnica de arquitectura de software, aplicando principios de Programación Orientada a Objetos (POO), patrones de diseño y gestión de concurrencia sin depender de motores gráficos de terceros.
+**Fuse Maze** es un juego de laberintos y bombas desarrollado desde cero en **Java puro (AWT/Swing)**. Este proyecto nace como una demostración técnica de arquitectura de software, aplicando principios de Programación Orientada a Objetos (POO), patrones de diseño y gestión de concurrencia sin depender de motores gráficos de terceros.
 
 ## 🏗️ Arquitectura y Patrones de Diseño
 

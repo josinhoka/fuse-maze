@@ -43,8 +43,10 @@ public class Enemigo extends ElementoTablero {
         // 1. ¿Chocamos con el jugador? (Recuerda que el jugador vuela fuera de la matriz)
         Jugador prota = this.mapa.getJugador();
         if (prota != null && prota.getX() == nuevaX && prota.getY() == nuevaY) {
-            prota.jugadorMuere();
-            return; // Matamos y no nos movemos
+            if (!prota.isParpadeando()) {
+                prota.jugadorMuere();
+            }
+            return; // Nos topamos con el jugador, así que no nos movemos
         }
 
         // 2. ¿La casilla de la matriz está libre?
